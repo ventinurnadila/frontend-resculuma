@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Leaflet CSS untuk Peta Interaktif -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -50,14 +49,11 @@
 </head>
 <body class="min-h-screen bg-[#f2f4f3] text-emeraldDark font-sans antialiased flex flex-col relative overflow-x-hidden">
 
-    <!-- Lapisan Gradasi Hijau Atas yang Menyatu ke #f2f4f3 -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[430px] bg-gradient-to-b from-[#07261d] via-[#124939] via-60% to-[#f2f4f3] -z-10"></div>
 
-    <!-- HERO HEADER -->
     <div class="w-full pt-6 pb-14 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
 
-            <!-- 1. NAVBAR PILL -->
             <header class="bg-[#e8eeec]/95 backdrop-blur-md rounded-full px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
                 <div class="flex items-center gap-6">
                     <a href="{{ route('home') }}" class="text-lg font-bold tracking-tight text-emeraldDark">
@@ -78,7 +74,6 @@
                     </nav>
                 </div>
 
-                <!-- Status Sinkronisasi & Simulasi Blank Spot -->
                 <div class="flex items-center gap-2.5">
                     <div id="status-badge" class="flex items-center gap-2 bg-gradient-to-r from-[#e2f13c] to-[#d9f0a3] text-emeraldDark text-xs font-semibold px-3.5 py-2 rounded-full transition">
                         <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-700"></span>
@@ -94,7 +89,6 @@
                 </div>
             </header>
 
-            <!-- 2. JUDUL HALAMAN -->
             <div class="mt-9 max-w-4xl text-white">
                 <p class="text-[11px] font-semibold text-limeAccent/90 tracking-wide">
                     Kab. Lumajang • PBL PBO
@@ -116,13 +110,10 @@
         </div>
     </div>
 
-    <!-- KONTEN UTAMA -->
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-6 pb-12 space-y-8 flex-1">
 
-        <!-- 3. PETA SEBARAN POSKO & PANEL KANAN -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- Kolom Kiri (8 Kolom): Peta Sebaran Posko Kabupaten Lumajang -->
             <div class="lg:col-span-8 bg-white rounded-3xl p-6 shadow-sm border border-gray-200/80">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div>
@@ -134,7 +125,6 @@
                     </button>
                 </div>
 
-                <!-- Peta Interaktif -->
                 <div class="relative">
                     <div id="peta-lumajang" class="border border-gray-200"></div>
                     <div class="absolute top-3 left-3 z-[400] bg-white/95 backdrop-blur-sm border border-gray-200 text-emeraldDark text-[10px] font-bold tracking-wider uppercase px-3 py-1.5 rounded-full shadow-sm pointer-events-none">
@@ -142,7 +132,6 @@
                     </div>
                 </div>
 
-                <!-- Legenda Status (Warna Identik dengan Marker Peta & Kartu) -->
                 <div class="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
                     <span class="text-[10px] font-semibold tracking-wider uppercase text-gray-400">LEGENDA STATUS:</span>
 
@@ -170,10 +159,8 @@
                 </div>
             </div>
 
-            <!-- Kolom Kanan (4 Kolom): 5 Posko Aktif + Asisten AI RescuLuma -->
             <div class="lg:col-span-4 space-y-5">
 
-                <!-- Kartu Gelap 5 Posko Aktif -->
                 <div class="bg-emeraldCard text-white rounded-3xl p-6 shadow-md">
                     <h2 class="text-xl font-bold tracking-tight">5 Posko Aktif</h2>
 
@@ -191,7 +178,6 @@
                     </a>
                 </div>
 
-                <!-- Kartu Asisten AI RescuLuma -->
                 <div class="bg-white rounded-3xl p-5 border border-gray-200/80 shadow-sm space-y-3.5">
                     <div class="flex items-start justify-between gap-2">
                         <div class="flex items-start gap-2.5">
@@ -241,7 +227,6 @@
 
         </section>
 
-        <!-- 4. STATUS POSKO DI LAPANGAN (5 KARTU POSKO) -->
         <section>
             <div class="flex items-center justify-between gap-4 mb-4">
                 <h2 class="text-base font-bold text-emeraldDark">Status posko di lapangan</h2>
@@ -249,7 +234,6 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <!-- 01: Posko Candipuro (SURPLUS) -->
                 <a href="{{ route('posko.detail', 'candipuro') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="bg-gradient-to-r from-[#e9f25c] to-[#d9f0a3] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
@@ -269,7 +253,6 @@
                     </div>
                 </a>
 
-                <!-- 02: Posko Pronojiwo (DEFISIT) -->
                 <a href="{{ route('posko.detail', 'pronojowo') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="bg-gradient-to-r from-[#e37b6b] to-[#f4e2b8] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
@@ -289,7 +272,6 @@
                     </div>
                 </a>
 
-                <!-- 03: Posko Tempursari (DEFISIT) -->
                 <a href="{{ route('posko.detail', 'tempursari') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="bg-gradient-to-r from-[#e37b6b] to-[#f4e2b8] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
@@ -309,7 +291,6 @@
                     </div>
                 </a>
 
-                <!-- 04: Posko Sumberwuluh (AMAN) -->
                 <a href="{{ route('posko.detail', 'sumberwuluh') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="bg-gradient-to-r from-[#86e39b] to-[#dff5d6] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
@@ -329,7 +310,6 @@
                     </div>
                 </a>
 
-                <!-- 05: Posko Pasrujambe (AMAN) -->
                 <a href="{{ route('posko.detail', 'pasrujambe') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="bg-gradient-to-r from-[#86e39b] to-[#dff5d6] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
@@ -353,7 +333,6 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 border-t border-gray-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-gray-400">
         <div class="flex items-center gap-3">
             <span class="font-bold text-emeraldDark">RescuLuma</span>
@@ -362,7 +341,6 @@
         <span>PBL PBO / Sistem Tanggap Darurat</span>
     </footer>
 
-    <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
     <script>
@@ -394,7 +372,6 @@
             }
         }
 
-        // 5 Titik Posko di Kabupaten Lumajang dengan warna identik sesuai legenda
         const dataPosko = [
             {
                 slug: 'candipuro',

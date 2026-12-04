@@ -6,9 +6,7 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>@yield('title', 'RESCULUMA - Pusat Kendali Logistik')</title>
   
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <style>
@@ -22,7 +20,6 @@
 </head>
 <body class="text-gray-100 min-h-screen">
 
-  <!-- ================= NAVBAR ================= -->
   <header class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
     <!-- Logo & Status -->
     <div class="flex flex-col gap-2.5">
@@ -36,7 +33,6 @@
         </div>
       </a>
 
-      <!-- Badges Status -->
       <div class="flex flex-wrap gap-2 text-xs font-semibold">
         <button type="button" id="btn-status-online" class="bg-emerald-200 text-emerald-950 px-3 py-1 rounded-md shadow-sm flex items-center gap-1.5 transition hover:opacity-90">
           <span class="w-2 h-2 bg-emerald-600 rounded-full animate-pulse"></span>
@@ -48,7 +44,6 @@
       </div>
     </div>
 
-    <!-- Menu Navigasi -->
     <nav class="flex flex-wrap gap-2.5">
       <a href="{{ route('dashboard') }}" class="px-4 py-2 text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 rounded-lg backdrop-blur-sm transition">
         Dashboard
@@ -65,7 +60,6 @@
     </nav>
   </header>
 
-  <!-- ================= KONTEN DINAMIS ================= -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-12 space-y-6">
     @yield('content')
   </main>

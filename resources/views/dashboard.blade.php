@@ -3,7 +3,6 @@
 @section('title', 'Dashboard Kendali - RESCULUMA')
 
 @section('content')
-  <!-- HERO BANNER -->
   <section class="bg-[#132347]/90 border border-blue-400/20 rounded-2xl p-6 lg:p-8 shadow-xl flex flex-col lg:flex-row gap-6 justify-between items-stretch">
     <!-- Sisi Kiri -->
     <div class="space-y-4 max-w-3xl">
@@ -23,7 +22,6 @@
       </p>
     </div>
 
-    <!-- Sisi Kanan: Panel BPBD -->
     <div class="bg-[#1b2f59] rounded-xl p-5 lg:w-96 flex flex-col justify-between border border-blue-400/20">
       <div class="space-y-3.5 mb-5">
         <div class="flex justify-between items-center text-xs sm:text-sm">
@@ -47,10 +45,8 @@
     </div>
   </section>
 
-  <!-- GRID 4 KARTU DATA -->
   <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-    <!-- Kartu 1: Posko Aktif Terpantau -->
     <div class="bg-[#f1f5f9] text-gray-900 rounded-2xl p-6 shadow-md flex flex-col justify-between">
       <div>
         <div class="flex justify-between items-start mb-4">
@@ -69,7 +65,6 @@
       </p>
     </div>
 
-    <!-- Kartu 2: Pengungsi & Kelompok Rentan -->
     <div class="bg-[#f1f5f9] text-gray-900 rounded-2xl p-6 shadow-md flex flex-col justify-between">
       <div>
         <div class="flex justify-between items-start mb-4">
@@ -96,7 +91,6 @@
       </div>
     </div>
 
-    <!-- Kartu 3: Ketimpangan Stok -->
     <div class="bg-[#f1f5f9] text-gray-900 rounded-2xl p-6 shadow-md flex flex-col justify-between">
       <div>
         <div class="flex justify-between items-start mb-3">
@@ -121,7 +115,6 @@
       </p>
     </div>
 
-    <!-- Kartu 4: Transparansi Donasi -->
     <div class="bg-[#f1f5f9] text-gray-900 rounded-2xl p-6 shadow-md flex flex-col justify-between">
       <div>
         <div class="flex justify-between items-start mb-4">

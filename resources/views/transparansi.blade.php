@@ -31,14 +31,11 @@
 </head>
 <body class="min-h-screen bg-[#f2f4f3] text-emeraldDark font-sans antialiased flex flex-col relative overflow-x-hidden">
 
-    <!-- Lapisan Gradasi Hijau Atas yang Menyatu ke #f2f4f3 -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-gradient-to-b from-[#07261d] via-[#124939] via-60% to-[#f2f4f3] -z-10"></div>
 
-    <!-- HERO HEADER -->
     <div class="w-full pt-6 pb-10 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
 
-            <!-- 1. NAVBAR PILL -->
             <header class="bg-[#e8eeec]/95 backdrop-blur-md rounded-full px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
                 <div class="flex items-center gap-6">
                     <a href="{{ route('home') }}" class="text-lg font-bold tracking-tight text-emeraldDark">
@@ -59,7 +56,6 @@
                     </nav>
                 </div>
 
-                <!-- Status Sinkronisasi & Simulasi Blank Spot -->
                 <div class="flex items-center gap-2.5">
                     <div id="status-badge" class="flex items-center gap-2 bg-mintSoft text-emeraldDark text-xs font-semibold px-3.5 py-2 rounded-full transition">
                         <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-600"></span>
@@ -75,7 +71,6 @@
                 </div>
             </header>
 
-            <!-- 2. JUDUL HALAMAN -->
             <div class="mt-9 max-w-4xl text-white">
                 <p class="text-[11px] font-semibold text-limeAccent/90 tracking-wide">
                     Kab. Lumajang • PBL PBO
@@ -97,10 +92,8 @@
         </div>
     </div>
 
-    <!-- KONTEN UTAMA -->
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-12 space-y-6 flex-1">
 
-        <!-- 3. BUKU BESAR DONASI & ALOKASI TERBUKA -->
         <section class="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm">
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
@@ -108,7 +101,6 @@
                     <p class="text-xs text-gray-500 mt-0.5">Dapat diaudit publik secara real-time</p>
                 </div>
 
-                <!-- Filter Status Tab -->
                 <div class="inline-flex items-center bg-[#f3f5f4] p-1 rounded-full border border-gray-200/80">
                     <button type="button" onclick="filterDonasi('semua', this)" class="filter-btn bg-limeAccent text-emeraldDark font-semibold text-[11px] px-4 py-1.5 rounded-full transition">
                         Semua
@@ -122,7 +114,6 @@
                 </div>
             </div>
 
-            <!-- Tabel / Daftar Donasi -->
             <div class="mt-5 overflow-x-auto">
                 <div class="min-w-[640px]">
                     <div class="grid grid-cols-12 gap-4 px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-gray-400 border-b border-gray-100">
@@ -135,8 +126,7 @@
                     <div id="daftar-donasi" class="divide-y divide-gray-100"></div>
                 </div>
             </div>
-
-            <!-- Form Catat Donasi Baru -->
+            
             <form onsubmit="tambahDonasi(event)" class="mt-6 pt-5 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                 <div class="sm:col-span-4">
                     <label class="block text-[11px] font-semibold text-emeraldDark mb-1.5">Nama Donatur / Lembaga</label>
@@ -161,10 +151,8 @@
             </form>
         </section>
 
-        <!-- 4. POSKO SWADAYA & AJUKAN POSKO SWADAYA -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- Kolom Kiri (7 Kolom): Posko Swadaya & Laporan Warga -->
             <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm">
                 <h2 class="text-lg font-bold text-emeraldDark">Posko Swadaya & Laporan Warga</h2>
                 <p class="text-xs text-gray-500 mt-0.5">
@@ -196,7 +184,6 @@
                 </div>
             </div>
 
-            <!-- Kolom Kanan (5 Kolom): Ajukan Posko Swadaya / Laporan Warga -->
             <div class="lg:col-span-5 bg-emeraldCard text-white rounded-3xl p-6 sm:p-7 shadow-md">
                 <h2 class="text-lg font-bold text-white">Ajukan Posko Swadaya / Laporan Warga</h2>
 
@@ -233,7 +220,6 @@
 
     </main>
 
-    <!-- FOOTER -->
     <footer class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 border-t border-gray-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-gray-400">
         <div class="flex items-center gap-3">
             <span class="font-bold text-emeraldDark">RescuLuma</span>

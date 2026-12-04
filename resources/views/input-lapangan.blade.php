@@ -31,14 +31,11 @@
 </head>
 <body class="min-h-screen bg-[#f2f4f3] text-emeraldDark font-sans antialiased flex flex-col relative overflow-x-hidden">
 
-    <!-- Lapisan Gradasi Hijau Atas yang Menyatu ke #f2f4f3 -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-gradient-to-b from-[#07261d] via-[#124939] via-60% to-[#f2f4f3] -z-10"></div>
 
-    <!-- HERO HEADER -->
     <div class="w-full pt-6 pb-10 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
 
-            <!-- 1. NAVBAR PILL -->
             <header class="bg-[#e8eeec]/95 backdrop-blur-md rounded-full px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
                 <div class="flex items-center gap-6">
                     <a href="{{ route('home') }}" class="text-lg font-bold tracking-tight text-emeraldDark">
@@ -59,7 +56,6 @@
                     </nav>
                 </div>
 
-                <!-- Status Sinkronisasi & Simulasi Blank Spot -->
                 <div class="flex items-center gap-2.5">
                     <div id="status-badge" class="flex items-center gap-2 bg-limeAccent text-emeraldDark text-xs font-semibold px-3.5 py-2 rounded-full transition">
                         <span id="status-dot" class="w-2 h-2 rounded-full bg-emeraldDark"></span>
@@ -75,7 +71,6 @@
                 </div>
             </header>
 
-            <!-- 2. JUDUL HALAMAN -->
             <div class="mt-9 max-w-4xl text-white">
                 <p class="text-[11px] font-semibold text-limeAccent/90 tracking-wide">
                     Kab. Lumajang • PBL PBO
@@ -97,13 +92,10 @@
         </div>
     </div>
 
-    <!-- KONTEN UTAMA -->
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-12 space-y-6 flex-1">
 
-        <!-- 3. DUA FORM UTAMA: PENGUNGSI & STOK LOGISTIK -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- Kolom Kiri (6 Kolom): Catat Pengungsi & Kelompok Rentan -->
             <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm">
                 <h2 class="text-lg font-bold text-emeraldDark">Catat Pengungsi & Kelompok Rentan</h2>
 
@@ -152,7 +144,6 @@
                 </form>
             </div>
 
-            <!-- Kolom Kanan (6 Kolom): Update Stok Logistik Masuk/Keluar (Kartu Hijau Gelap) -->
             <div class="lg:col-span-6 bg-emeraldCard text-white rounded-3xl p-6 sm:p-7 shadow-md">
                 <h2 class="text-lg font-bold text-white">Update Stok Logistik Masuk/Keluar</h2>
 
@@ -209,7 +200,6 @@
 
         </section>
 
-        <!-- 4. ANTREAN SINKRONISASI & LOG LAPANGAN -->
         <section class="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -224,14 +214,12 @@
                 </span>
             </div>
 
-            <!-- Area Log / Kosong -->
             <div id="log-container" class="mt-5 space-y-2.5">
                 <div id="empty-log" class="bg-[#f7f9f8] border border-gray-200/60 rounded-xl px-4 py-3 text-xs text-[#126b52]">
                     Tidak ada data tertunda. Semua pembaruan lapangan sudah tersinkronisasi.
                 </div>
             </div>
 
-            <!-- Footer Panel Sinkronisasi -->
             <div class="mt-5 pt-3 flex flex-wrap items-center justify-between gap-3 text-[11px] text-gray-400">
                 <span>Pola: Offline-First Queue</span>
                 <button type="button" onclick="sinkronkanSekarang()" class="border border-limeAccent hover:bg-limeAccent/20 text-emeraldDark font-semibold text-xs px-4 py-1.5 rounded-full transition">

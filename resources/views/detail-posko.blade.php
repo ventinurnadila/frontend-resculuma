@@ -32,14 +32,11 @@
 </head>
 <body class="min-h-screen bg-[#f2f4f3] text-emeraldDark font-sans antialiased flex flex-col relative overflow-x-hidden">
 
-    <!-- Lapisan Gradasi Penuh Mengikuti Lebar Layar & Menyatu ke #f2f4f3 -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[430px] bg-gradient-to-b from-[#07261d] via-[#124939] via-60% to-[#f2f4f3] -z-10"></div>
 
-    <!-- HERO HEADER & KONTEN ATAS -->
     <div class="w-full pt-6 pb-8 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
 
-            <!-- 1. NAVBAR PILL -->
             <header class="bg-[#e8eeec]/95 backdrop-blur-md rounded-full px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
                 <div class="flex items-center gap-6">
                     <a href="{{ route('home') }}" class="leading-none">
@@ -61,7 +58,6 @@
                     </nav>
                 </div>
 
-                <!-- Status Sinkronisasi & Simulasi Blank Spot -->
                 <div class="flex items-center gap-2.5">
                     <div id="status-badge" class="flex items-center gap-2 bg-gradient-to-r from-[#e2f13c] to-[#d9f0a3] text-emeraldDark text-xs font-semibold px-3.5 py-2 rounded-full transition">
                         <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-700"></span>
@@ -77,7 +73,6 @@
                 </div>
             </header>
 
-            <!-- 2. BREADCRUMB & HEADER POSKO -->
             <div class="mt-8">
                 <p class="text-[10px] font-semibold tracking-widest uppercase text-limeAccent/90">
                     PETA & DISTRIBUSI / DETAIL POSKO
@@ -98,8 +93,7 @@
                             Kec. Pronojiwo • Satgas BPBD Sektor Barat
                         </p>
                     </div>
-
-                    <!-- Kotak Total Pengungsi -->
+>
                     <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-6 py-4 text-white min-w-[210px] self-start">
                         <p class="text-[11px] text-gray-300">Total Pengungsi</p>
                         <div class="mt-1 flex items-baseline gap-2">
@@ -132,10 +126,8 @@
         </div>
     </div>
 
-    <!-- KONTEN UTAMA -->
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-12 space-y-6 flex-1">
 
-        <!-- 3. KOMPOSISI KELOMPOK RENTAN -->
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-emeraldCard text-white rounded-2xl p-5 flex flex-col justify-between min-h-[120px] shadow-sm">
                 <span class="text-[10px] font-semibold tracking-wider uppercase text-gray-300">DATA PENGUNGSI</span>
@@ -173,10 +165,8 @@
             </div>
         </section>
 
-        <!-- 4. STOK LOGISTIK POSKO & REDISTRIBUSI ANTAR-POSKO -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- Kolom Kiri (6 Kolom): Stok Logistik Posko -->
             <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/80 shadow-sm">
                 <h2 class="text-lg font-bold text-emeraldDark">Stok Logistik Posko</h2>
                 <p id="stok-target" class="text-xs font-medium text-[#1b6b53] mt-0.5">Target ≥ 120 unit per komoditas</p>
@@ -188,7 +178,6 @@
                 </p>
             </div>
 
-            <!-- Kolom Kanan (6 Kolom): Redistribusi Logistik Antar-Posko -->
             <div class="lg:col-span-6 bg-panelMint rounded-3xl p-6 sm:p-7 border border-[#cde0c2] shadow-sm">
                 <h2 class="text-lg font-bold text-emeraldDark">Redistribusi Logistik Antar-Posko</h2>
 
@@ -239,7 +228,6 @@
                     </button>
                 </form>
 
-                <!-- Riwayat Pergerakan Stok Terakhir -->
                 <div class="mt-6">
                     <h3 class="text-xs font-bold text-emeraldDark mb-3">Riwayat Pergerakan Stok Terakhir</h3>
                     <div id="riwayat-stok" class="space-y-2">
@@ -261,7 +249,6 @@
 
         </section>
 
-        <!-- 5. RINGKASAN KONDISI POSKO -->
         <section>
             <h2 class="text-sm font-bold text-emeraldDark mb-3">Ringkasan kondisi posko</h2>
 
