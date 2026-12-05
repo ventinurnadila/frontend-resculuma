@@ -3,11 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RescuLuma — Peta & Distribusi</title>
+    <title>RescuLuma — Peta & Distribusi Logistik</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 
@@ -20,11 +17,12 @@
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        emeraldDark: '#0b2b22',
-                        emeraldCard: '#0c362b',
-                        limeAccent: '#e2f13c',
-                        mintSoft: '#dcf0cb',
-                        bgLight: '#f2f4f3',
+                        inkDark: '#1c1917',
+                        charcoalBtn: '#1e1e1d',
+                        orangeDeep: '#b44508',
+                        orangeBright: '#ea580c',
+                        orangeSoft: '#fbd09c',
+                        canvasCream: '#faf8f5',
                     }
                 }
             }
@@ -47,285 +45,224 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-[#f2f4f3] text-emeraldDark font-sans antialiased flex flex-col relative overflow-x-hidden">
+<body class="min-h-screen bg-[#faf8f5] text-inkDark font-sans antialiased flex flex-col relative overflow-x-hidden">
 
-    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[430px] bg-gradient-to-b from-[#07261d] via-[#124939] via-60% to-[#f2f4f3] -z-10"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-[370px] bg-gradient-to-b from-[#9a3906] via-[#d9580c] via-55% to-[#faf8f5] -z-10"></div>
 
-    <div class="w-full pt-6 pb-14 px-4 sm:px-6 lg:px-8">
+    <div class="w-full pt-6 pb-10 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
 
-            <header class="bg-[#e8eeec]/95 backdrop-blur-md rounded-full px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+            <header class="bg-white rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 shadow-md border border-orange-100">
                 <div class="flex items-center gap-6">
-                    <a href="{{ route('home') }}" class="text-lg font-bold tracking-tight text-emeraldDark">
+                    <a href="{{ route('home') }}" class="text-base sm:text-lg font-bold tracking-tight text-inkDark">
                         RescuLuma
                     </a>
 
-                    <nav class="hidden md:flex items-center gap-1.5">
-                        <a href="{{ route('peta.distribusi') }}" class="flex items-center gap-2 bg-gradient-to-r from-[#e2f13c] to-[#d9f0a3] text-emeraldDark text-xs font-semibold px-4 py-2 rounded-full shadow-xs">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emeraldDark"></span>
-                            <span>Peta & Distribusi</span>
+                    <nav class="flex items-center gap-1 sm:gap-2">
+                        <a href="{{ route('peta.distribusi') }}" class="bg-[#fbd09c] text-inkDark text-xs font-semibold px-4 py-1.5 rounded-full transition">
+                            Peta & Distribusi
                         </a>
-                        <a href="{{ route('input.lapangan') }}" class="text-emeraldDark/75 hover:text-emeraldDark hover:bg-black/5 text-xs font-medium px-4 py-2 rounded-full transition">
-                            Input Lapangan
-                        </a>
-                        <a href="{{ route('transparansi.posko') }}" class="text-emeraldDark/75 hover:text-emeraldDark hover:bg-black/5 text-xs font-medium px-4 py-2 rounded-full transition">
-                            Transparansi & Posko Swadaya
+                        <a href="{{ route('input.lapangan') }}" class="text-stone-600 hover:text-inkDark hover:bg-stone-100 text-xs font-medium px-3.5 py-1.5 rounded-full transition">
+                            Lapor Darurat
                         </a>
                     </nav>
                 </div>
 
-                <div class="flex items-center gap-2.5">
-                    <div id="status-badge" class="flex items-center gap-2 bg-gradient-to-r from-[#e2f13c] to-[#d9f0a3] text-emeraldDark text-xs font-semibold px-3.5 py-2 rounded-full transition">
-                        <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-700"></span>
-                        <span id="status-text">Online • Sinkron</span>
-                    </div>
-
-                    <button type="button" onclick="toggleBlankSpot()" class="flex items-center gap-3 bg-black/5 hover:bg-black/10 border border-black/10 text-emeraldDark text-xs font-medium pl-4 pr-2 py-1.5 rounded-full transition">
-                        <span>Simulasi Blank Spot</span>
-                        <span id="toggle-track" class="w-9 h-5 bg-black/20 rounded-full p-0.5 flex items-center transition-colors">
-                            <span id="toggle-thumb" class="w-4 h-4 bg-white rounded-full shadow transform transition-transform"></span>
-                        </span>
-                    </button>
-                </div>
+                <a href="{{ route('login.petugas') }}" class="bg-charcoalBtn hover:bg-black text-white text-xs font-semibold px-4 sm:px-5 py-2 rounded-full transition shrink-0">
+                    Masuk Petugas
+                </a>
             </header>
 
             <div class="mt-9 max-w-4xl text-white">
-                <p class="text-[11px] font-semibold text-limeAccent/90 tracking-wide">
-                    Kab. Lumajang • PBL PBO
-                </p>
-                <p class="text-[11px] text-gray-200/85 mt-1">
-                    Tata Kelola Bencana, Logistik Posko & Transparansi Publik
-                </p>
-
-                <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.15] tracking-tight mt-2.5">
-                    Pusat Kendali Logistik & Transparansi <br>
-                    Kebencanaan Berbasis Data Real-Time
+                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.15] tracking-tight">
+                    Peta & Distribusi Logistik
                 </h1>
-
-                <p class="text-xs sm:text-sm text-gray-200/90 mt-3 max-w-2xl leading-relaxed">
-                    Mengatasi ketimpangan stok antar-posko, menjaga akuntabilitas donasi, dan memastikan operasi lapangan tetap berjalan di zona blank spot lereng Semeru.
+                <p class="text-xs sm:text-sm text-orange-50/95 mt-2">
+                    Pantau data posko dan stok logistik di Kabupaten Lumajang.
                 </p>
             </div>
 
         </div>
     </div>
 
-    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-6 pb-12 space-y-8 flex-1">
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-12 space-y-8 flex-1">
 
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-            <div class="lg:col-span-8 bg-white rounded-3xl p-6 shadow-sm border border-gray-200/80">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-emeraldDark">Peta Sebaran Posko Kabupaten Lumajang</h2>
-                        <p class="text-xs text-gray-500 mt-0.5">Pantau status stok logistik dan kepadatan pengungsi tiap kecamatan secara real-time.</p>
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 shadow-sm border border-stone-200/80 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <h2 class="text-base sm:text-lg font-bold text-inkDark">Peta Sebaran Posko Kabupaten Lumajang</h2>
+                        <button type="button" onclick="resetTampilanPeta()" class="text-[11px] font-semibold text-stone-600 hover:text-inkDark bg-stone-100 hover:bg-stone-200/80 px-3 py-1 rounded-full transition">
+                            Tampilkan Semua (5 Posko)
+                        </button>
                     </div>
-                    <button type="button" onclick="resetTampilanPeta()" class="text-[11px] font-semibold text-emeraldDark bg-[#f4f6f5] hover:bg-gray-200/80 px-3 py-1.5 rounded-full transition">
-                        Reset Tampilan Peta
+
+                    <div class="relative">
+                        <div id="peta-lumajang" class="border border-stone-200"></div>
+                        <div class="absolute top-3 left-3 z-[400] bg-white/95 backdrop-blur-sm border border-stone-200 text-inkDark text-[9px] font-bold tracking-wider uppercase px-3 py-1 rounded-full shadow-xs pointer-events-none">
+                            KABUPATEN LUMAJANG
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center gap-2">
+                    <span class="text-[9px] font-bold tracking-wider uppercase text-stone-400 mr-1">
+                        LEGENDA STATUS
+                    </span>
+
+                    <button type="button" onclick="filterKategori('defisit', this)" class="legend-chip bg-[#dc2626] text-white text-[10px] font-semibold px-3.5 py-1 rounded-full transition hover:opacity-90">
+                        Defisit
                     </button>
-                </div>
 
-                <div class="relative">
-                    <div id="peta-lumajang" class="border border-gray-200"></div>
-                    <div class="absolute top-3 left-3 z-[400] bg-white/95 backdrop-blur-sm border border-gray-200 text-emeraldDark text-[10px] font-bold tracking-wider uppercase px-3 py-1.5 rounded-full shadow-sm pointer-events-none">
-                        KABUPATEN LUMAJANG
-                    </div>
-                </div>
+                    <button type="button" onclick="filterKategori('surplus', this)" class="legend-chip bg-[#eab308] text-white text-[10px] font-semibold px-3.5 py-1 rounded-full transition hover:opacity-90">
+                        Surplus
+                    </button>
 
-                <div class="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-                    <span class="text-[10px] font-semibold tracking-wider uppercase text-gray-400">LEGENDA STATUS:</span>
+                    <button type="button" onclick="filterKategori('aman', this)" class="legend-chip bg-[#16a34a] text-white text-[10px] font-semibold px-3.5 py-1 rounded-full transition hover:opacity-90">
+                        Aman
+                    </button>
 
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button type="button" onclick="filterKategori('defisit', this)" class="legend-chip inline-flex items-center gap-1.5 bg-gradient-to-r from-[#e37b6b] to-[#f4e2b8] text-emeraldDark text-[11px] font-semibold px-3.5 py-1 rounded-full transition">
-                            <span class="w-2 h-2 rounded-full bg-[#b93829]"></span>
-                            <span>Defisit</span>
-                        </button>
-
-                        <button type="button" onclick="filterKategori('surplus', this)" class="legend-chip inline-flex items-center gap-1.5 bg-gradient-to-r from-[#e9f25c] to-[#d9f0a3] text-emeraldDark text-[11px] font-semibold px-3.5 py-1 rounded-full transition">
-                            <span class="w-2 h-2 rounded-full bg-[#6b8e00]"></span>
-                            <span>Surplus</span>
-                        </button>
-
-                        <button type="button" onclick="filterKategori('aman', this)" class="legend-chip inline-flex items-center gap-1.5 bg-gradient-to-r from-[#86e39b] to-[#dff5d6] text-emeraldDark text-[11px] font-semibold px-3.5 py-1 rounded-full transition">
-                            <span class="w-2 h-2 rounded-full bg-[#15803d]"></span>
-                            <span>Aman</span>
-                        </button>
-
-                        <button type="button" onclick="filterKategori('swadaya', this)" class="legend-chip inline-flex items-center gap-1.5 bg-[#f4f6f5] border border-gray-300 text-emeraldDark text-[11px] font-semibold px-3.5 py-1 rounded-full transition">
-                            <span class="w-2 h-2 rounded-full bg-sky-600"></span>
-                            <span>Posko Swadaya Terverifikasi</span>
-                        </button>
-                    </div>
+                    <button type="button" onclick="filterKategori('swadaya', this)" class="legend-chip bg-[#2563eb] text-white text-[10px] font-semibold px-3.5 py-1 rounded-full transition hover:opacity-90">
+                        Posko Swadaya Terverifikasi
+                    </button>
                 </div>
             </div>
 
-            <div class="lg:col-span-4 space-y-5">
-
-                <div class="bg-emeraldCard text-white rounded-3xl p-6 shadow-md">
+            <div class="lg:col-span-4 bg-gradient-to-br from-[#ea580c] via-[#e04f07] to-[#c2410c] text-white rounded-3xl p-6 shadow-md flex flex-col justify-between gap-4">
+                <div>
                     <h2 class="text-xl font-bold tracking-tight">5 Posko Aktif</h2>
 
-                    <div class="mt-4">
-                        <p class="text-[11px] text-gray-300">Total Pengungsi Terdata</p>
-                        <div class="flex items-baseline gap-2.5 mt-1">
-                            <span class="text-xl font-bold tracking-widest text-white">—</span>
-                            <span class="text-[11px] text-gray-300">Data pengungsi belum tersedia</span>
+                    <div class="mt-3">
+                        <p class="text-[11px] text-orange-100/90">Total Pengungsi</p>
+                        <div class="mt-0.5 flex items-baseline gap-1.5">
+                            <span class="text-3xl font-bold tracking-tight">976</span>
+                            <span class="text-xs text-orange-100/90">jiwa</span>
                         </div>
                     </div>
 
-                    <a href="{{ route('posko.detail', 'pronojowo') }}" class="mt-5 w-full bg-gradient-to-r from-[#e2f13c] to-[#dff29a] hover:brightness-95 text-emeraldDark font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow">
-                        <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
-                        <span>1 Posko Defisit Kritis</span>
+                    <a href="{{ route('posko.detail', 'pronojowo') }}" class="mt-3.5 w-full bg-[#dc2626] hover:bg-[#b91c1c] text-white text-[11px] font-semibold py-2 px-4 rounded-full flex items-center justify-center transition shadow-xs">
+                        2 Posko Defisit
                     </a>
                 </div>
 
-                <div class="bg-white rounded-3xl p-5 border border-gray-200/80 shadow-sm space-y-3.5">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-start gap-2.5">
-                            <div class="w-7 h-7 rounded-xl bg-mintSoft text-emeraldDark flex items-center justify-center text-xs font-bold shrink-0">
-                                ✦
-                            </div>
-                            <div>
-                                <h3 class="text-xs font-bold text-emeraldDark">Asisten AI RescuLuma</h3>
-                                <p class="text-[10px] text-gray-500 leading-snug">Rekomendasi logistik & penanganan darurat</p>
-                            </div>
+                <div class="space-y-2.5">
+                    <a href="{{ route('posko.detail', 'pronojowo') }}" class="group bg-white hover:bg-orange-50/50 text-inkDark rounded-2xl px-4 py-3 flex items-center justify-between transition shadow-xs">
+                        <div>
+                            <div class="text-xs font-bold text-inkDark">Posko Pronojiwo</div>
+                            <div class="text-[10px] font-medium text-[#dc2626] mt-0.5">Defisit obat-obatan & MPASI</div>
                         </div>
-                        <span class="bg-limeAccent text-emeraldDark text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">
-                            AI READY
-                        </span>
-                    </div>
+                        <span class="text-sm text-stone-500 group-hover:translate-x-0.5 transition">→</span>
+                    </a>
 
-                    <p class="text-[11px] text-gray-500 leading-relaxed">
-                        Rekomendasi logistik, redistribusi stok antar-posko, prioritas kebutuhan posko swadaya, dan penanganan darurat blank spot.
-                    </p>
-
-                    <div class="grid grid-cols-2 gap-1.5 text-[10px]">
-                        <button type="button" onclick="isiPromptAI('Redistribusi stok antar-posko')" class="text-left bg-[#f7f9f8] hover:bg-mintSoft/50 border border-gray-200/70 text-emeraldDark font-medium px-2.5 py-1.5 rounded-lg truncate transition">
-                            • Redistribusi stok antar-posko
-                        </button>
-                        <button type="button" onclick="isiPromptAI('Prioritas posko swadaya')" class="text-left bg-[#f7f9f8] hover:bg-mintSoft/50 border border-gray-200/70 text-emeraldDark font-medium px-2.5 py-1.5 rounded-lg truncate transition">
-                            • Prioritas posko swadaya
-                        </button>
-                        <button type="button" onclick="isiPromptAI('Penanganan blank spot')" class="text-left bg-[#f7f9f8] hover:bg-mintSoft/50 border border-gray-200/70 text-emeraldDark font-medium px-2.5 py-1.5 rounded-lg truncate transition">
-                            • Penanganan blank spot
-                        </button>
-                        <button type="button" onclick="isiPromptAI('Kebutuhan logistik 24 jam')" class="text-left bg-[#f7f9f8] hover:bg-mintSoft/50 border border-gray-200/70 text-emeraldDark font-medium px-2.5 py-1.5 rounded-lg truncate transition">
-                            • Kebutuhan logistik 24 jam
-                        </button>
-                    </div>
-
-                    <div id="respon-ai" class="hidden bg-[#f4f8f5] border border-mintSoft rounded-xl p-2.5 text-[11px] text-emeraldDark leading-relaxed"></div>
-
-                    <form onsubmit="kirimPromptAI(event)" class="flex items-center gap-2 pt-0.5">
-                        <input id="input-ai" type="text" placeholder="Tanyakan rekomendasi logistik..." class="flex-1 bg-[#f7f9f8] border border-gray-200 rounded-xl px-3 py-2 text-[11px] text-emeraldDark placeholder-gray-400 focus:outline-none focus:border-emeraldDark">
-                        <button type="submit" class="bg-[#0b4a39] hover:bg-emeraldDark text-white font-semibold text-[11px] px-3 py-2 rounded-xl transition shrink-0">
-                            Minta Rekomendasi →
-                        </button>
-                    </form>
+                    <a href="{{ route('posko.detail', 'tempursari') }}" class="group bg-white hover:bg-orange-50/50 text-inkDark rounded-2xl px-4 py-3 flex items-center justify-between transition shadow-xs">
+                        <div>
+                            <div class="text-xs font-bold text-inkDark">Posko Tempursari</div>
+                            <div class="text-[10px] font-medium text-[#dc2626] mt-0.5">Defisit air bersih & tenda</div>
+                        </div>
+                        <span class="text-sm text-stone-500 group-hover:translate-x-0.5 transition">→</span>
+                    </a>
                 </div>
 
+                <a href="{{ route('transparansi.posko') }}" class="w-full bg-white hover:bg-stone-100 text-inkDark font-semibold text-xs py-3 px-4 rounded-xl text-center transition shadow-xs">
+                    Buat Laporan Warga
+                </a>
             </div>
 
         </section>
 
         <section>
-            <div class="flex items-center justify-between gap-4 mb-4">
-                <h2 class="text-base font-bold text-emeraldDark">Status posko di lapangan</h2>
-                <span class="text-[10px] font-semibold tracking-wider uppercase text-gray-400">05 POSKO / KAB. LUMAJANG</span>
-            </div>
+            <h2 class="text-sm sm:text-base font-bold text-inkDark mb-4">Status posko di lapangan</h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <a href="{{ route('posko.detail', 'candipuro') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
+
+                <a href="{{ route('posko.detail', 'candipuro') }}" class="group bg-white hover:bg-stone-50 border border-stone-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[154px] shadow-xs">
                     <div class="flex items-center justify-between">
-                        <span class="bg-gradient-to-r from-[#e9f25c] to-[#d9f0a3] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
+                        <span class="bg-[#eab308] text-white text-[9px] font-bold px-3 py-0.5 rounded-full uppercase">
                             SURPLUS
                         </span>
-                        <span class="text-[11px] font-semibold text-gray-400">01</span>
+                        <span class="text-[10px] font-semibold text-stone-400">01</span>
                     </div>
 
-                    <div class="mt-4">
-                        <h3 class="font-bold text-sm text-emeraldDark group-hover:underline">Posko Candipuro</h3>
-                        <p class="text-[11px] text-gray-500 mt-1">Siap untuk redistribusi</p>
+                    <div class="mt-3">
+                        <h3 class="font-bold text-sm text-inkDark group-hover:underline">Posko Candipuro</h3>
+                        <p class="text-[11px] text-stone-500 mt-1">Siap untuk redistribusi</p>
                     </div>
 
-                    <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-gray-400 group-hover:text-emeraldDark transition">
-                        <span>LOGISTIK & PENGUNGSI</span>
-                        <span class="text-sm leading-none group-hover:translate-x-0.5 transition">→</span>
+                    <div class="mt-4 flex justify-end text-sm text-stone-400 group-hover:text-orangeBright group-hover:translate-x-0.5 transition">
+                        →
                     </div>
                 </a>
 
-                <a href="{{ route('posko.detail', 'pronojowo') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
+                <a href="{{ route('posko.detail', 'pronojowo') }}" class="group bg-white hover:bg-stone-50 border border-stone-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[154px] shadow-xs">
                     <div class="flex items-center justify-between">
-                        <span class="bg-gradient-to-r from-[#e37b6b] to-[#f4e2b8] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
+                        <span class="bg-[#dc2626] text-white text-[9px] font-bold px-3 py-0.5 rounded-full uppercase">
                             DEFISIT
                         </span>
-                        <span class="text-[11px] font-semibold text-gray-400">02</span>
+                        <span class="text-[10px] font-semibold text-stone-400">02</span>
                     </div>
 
-                    <div class="mt-4">
-                        <h3 class="font-bold text-sm text-emeraldDark group-hover:underline">Posko Pronojiwo</h3>
-                        <p class="text-[11px] text-gray-500 mt-1">(Obat-obatan & MPASI)</p>
+                    <div class="mt-3">
+                        <h3 class="font-bold text-sm text-inkDark group-hover:underline">Posko Pronojiwo</h3>
+                        <p class="text-[11px] text-stone-500 mt-1">(Obat-obatan & MPASI)</p>
                     </div>
 
-                    <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-gray-400 group-hover:text-emeraldDark transition">
-                        <span>LOGISTIK & PENGUNGSI</span>
-                        <span class="text-sm leading-none group-hover:translate-x-0.5 transition">→</span>
+                    <div class="mt-4 flex justify-end text-sm text-stone-400 group-hover:text-orangeBright group-hover:translate-x-0.5 transition">
+                        →
                     </div>
                 </a>
 
-                <a href="{{ route('posko.detail', 'tempursari') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
+                <a href="{{ route('posko.detail', 'tempursari') }}" class="group bg-white hover:bg-stone-50 border border-stone-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[154px] shadow-xs">
                     <div class="flex items-center justify-between">
-                        <span class="bg-gradient-to-r from-[#e37b6b] to-[#f4e2b8] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
+                        <span class="bg-[#dc2626] text-white text-[9px] font-bold px-3 py-0.5 rounded-full uppercase">
                             DEFISIT
                         </span>
-                        <span class="text-[11px] font-semibold text-gray-400">03</span>
+                        <span class="text-[10px] font-semibold text-stone-400">03</span>
                     </div>
 
-                    <div class="mt-4">
-                        <h3 class="font-bold text-sm text-emeraldDark group-hover:underline">Posko Tempursari</h3>
-                        <p class="text-[11px] text-gray-500 mt-1">(Air Bersih & Tenda)</p>
+                    <div class="mt-3">
+                        <h3 class="font-bold text-sm text-inkDark group-hover:underline">Posko Tempursari</h3>
+                        <p class="text-[11px] text-stone-500 mt-1">(Air Bersih & Tenda)</p>
                     </div>
 
-                    <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-gray-400 group-hover:text-emeraldDark transition">
-                        <span>LOGISTIK & PENGUNGSI</span>
-                        <span class="text-sm leading-none group-hover:translate-x-0.5 transition">→</span>
-                    </div>
-                </a>
-
-                <a href="{{ route('posko.detail', 'sumberwuluh') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <span class="bg-gradient-to-r from-[#86e39b] to-[#dff5d6] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
-                            AMAN
-                        </span>
-                        <span class="text-[11px] font-semibold text-gray-400">04</span>
-                    </div>
-
-                    <div class="mt-4">
-                        <h3 class="font-bold text-sm text-emeraldDark group-hover:underline">Posko Sumberwuluh</h3>
-                        <p class="text-[11px] text-gray-500 mt-1">Stok logistik terpantau aman</p>
-                    </div>
-
-                    <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-gray-400 group-hover:text-emeraldDark transition">
-                        <span>LOGISTIK & PENGUNGSI</span>
-                        <span class="text-sm leading-none group-hover:translate-x-0.5 transition">→</span>
+                    <div class="mt-4 flex justify-end text-sm text-stone-400 group-hover:text-orangeBright group-hover:translate-x-0.5 transition">
+                        →
                     </div>
                 </a>
 
-                <a href="{{ route('posko.detail', 'pasrujambe') }}" class="group bg-white hover:bg-gray-50/90 border border-gray-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[168px] shadow-sm">
+                <a href="{{ route('posko.detail', 'sumberwuluh') }}" class="group bg-white hover:bg-stone-50 border border-stone-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[154px] shadow-xs">
                     <div class="flex items-center justify-between">
-                        <span class="bg-gradient-to-r from-[#86e39b] to-[#dff5d6] text-emeraldDark text-[10px] font-bold px-3 py-0.5 rounded-full uppercase">
+                        <span class="bg-[#16a34a] text-white text-[9px] font-bold px-3 py-0.5 rounded-full uppercase">
                             AMAN
                         </span>
-                        <span class="text-[11px] font-semibold text-gray-400">05</span>
+                        <span class="text-[10px] font-semibold text-stone-400">04</span>
                     </div>
 
-                    <div class="mt-4">
-                        <h3 class="font-bold text-sm text-emeraldDark group-hover:underline">Posko Pasrujambe</h3>
-                        <p class="text-[11px] text-gray-500 mt-1">Stok logistik terpantau aman</p>
+                    <div class="mt-3">
+                        <h3 class="font-bold text-sm text-inkDark group-hover:underline">Posko Sumberwuluh</h3>
+                        <p class="text-[11px] text-stone-500 mt-1">Stok logistik terpantau aman</p>
                     </div>
 
-                    <div class="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-[10px] font-semibold tracking-wider uppercase text-gray-400 group-hover:text-emeraldDark transition">
-                        <span>LOGISTIK & PENGUNGSI</span>
-                        <span class="text-sm leading-none group-hover:translate-x-0.5 transition">→</span>
+                    <div class="mt-4 flex justify-end text-sm text-stone-400 group-hover:text-orangeBright group-hover:translate-x-0.5 transition">
+                        →
+                    </div>
+                </a>
+
+                <a href="{{ route('posko.detail', 'pasrujambe') }}" class="group bg-white hover:bg-stone-50 border border-stone-200/80 rounded-2xl p-5 transition flex flex-col justify-between min-h-[154px] shadow-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="bg-[#16a34a] text-white text-[9px] font-bold px-3 py-0.5 rounded-full uppercase">
+                            AMAN
+                        </span>
+                        <span class="text-[10px] font-semibold text-stone-400">05</span>
+                    </div>
+
+                    <div class="mt-3">
+                        <h3 class="font-bold text-sm text-inkDark group-hover:underline">Posko Pasrujambe</h3>
+                        <p class="text-[11px] text-stone-500 mt-1">Stok logistik terpantau aman</p>
+                    </div>
+
+                    <div class="mt-4 flex justify-end text-sm text-stone-400 group-hover:text-orangeBright group-hover:translate-x-0.5 transition">
+                        →
                     </div>
                 </a>
             </div>
@@ -333,44 +270,10 @@
 
     </main>
 
-    <footer class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 border-t border-gray-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-gray-400">
-        <div class="flex items-center gap-3">
-            <span class="font-bold text-emeraldDark">RescuLuma</span>
-            <span>Pusat kendali logistik • Kabupaten Lumajang</span>
-        </div>
-        <span>PBL PBO / Sistem Tanggap Darurat</span>
-    </footer>
-
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
     <script>
-        let isBlankSpot = false;
         let selectedCategory = null;
-
-        function toggleBlankSpot() {
-            isBlankSpot = !isBlankSpot;
-            const badge = document.getElementById('status-badge');
-            const dot = document.getElementById('status-dot');
-            const text = document.getElementById('status-text');
-            const track = document.getElementById('toggle-track');
-            const thumb = document.getElementById('toggle-thumb');
-
-            if (isBlankSpot) {
-                badge.className = 'flex items-center gap-2 bg-amber-100 text-amber-900 text-xs font-semibold px-3.5 py-2 rounded-full transition';
-                dot.className = 'w-2 h-2 rounded-full bg-amber-600';
-                text.textContent = 'Offline • Antrean Lokal';
-                track.classList.remove('bg-black/20');
-                track.classList.add('bg-emeraldDark');
-                thumb.classList.add('translate-x-4');
-            } else {
-                badge.className = 'flex items-center gap-2 bg-gradient-to-r from-[#e2f13c] to-[#d9f0a3] text-emeraldDark text-xs font-semibold px-3.5 py-2 rounded-full transition';
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-700';
-                text.textContent = 'Online • Sinkron';
-                track.classList.remove('bg-emeraldDark');
-                track.classList.add('bg-black/20');
-                thumb.classList.remove('translate-x-4');
-            }
-        }
 
         const dataPosko = [
             {
@@ -379,10 +282,8 @@
                 kecamatan: 'Kec. Candipuro',
                 statusLabel: 'SURPLUS',
                 kategori: 'surplus',
+                warna: '#eab308',
                 ringkasan: 'Siap untuk redistribusi',
-                gradBg: 'linear-gradient(90deg, #e9f25c 0%, #d9f0a3 100%)',
-                teksWarna: '#0b2b22',
-                ringWarna: '#6b8e00',
                 lat: -8.2156,
                 lng: 113.0652
             },
@@ -392,10 +293,8 @@
                 kecamatan: 'Kec. Pronojiwo',
                 statusLabel: 'DEFISIT',
                 kategori: 'defisit',
-                ringkasan: 'Butuh Obat-obatan & MPASI',
-                gradBg: 'linear-gradient(90deg, #e37b6b 0%, #f4e2b8 100%)',
-                teksWarna: '#0b2b22',
-                ringWarna: '#b93829',
+                warna: '#dc2626',
+                ringkasan: 'Defisit obat-obatan & MPASI',
                 lat: -8.2039,
                 lng: 112.9275
             },
@@ -405,10 +304,8 @@
                 kecamatan: 'Kec. Tempursari',
                 statusLabel: 'DEFISIT',
                 kategori: 'defisit',
-                ringkasan: 'Butuh Air Bersih & Tenda',
-                gradBg: 'linear-gradient(90deg, #e37b6b 0%, #f4e2b8 100%)',
-                teksWarna: '#0b2b22',
-                ringWarna: '#b93829',
+                warna: '#dc2626',
+                ringkasan: 'Defisit air bersih & tenda',
                 lat: -8.3106,
                 lng: 113.0256
             },
@@ -418,10 +315,8 @@
                 kecamatan: 'Kec. Candipuro (Sumberwuluh)',
                 statusLabel: 'AMAN',
                 kategori: 'aman',
+                warna: '#16a34a',
                 ringkasan: 'Stok logistik terpantau aman',
-                gradBg: 'linear-gradient(90deg, #86e39b 0%, #dff5d6 100%)',
-                teksWarna: '#0b2b22',
-                ringWarna: '#15803d',
                 lat: -8.1745,
                 lng: 113.0268
             },
@@ -431,10 +326,8 @@
                 kecamatan: 'Kec. Pasrujambe',
                 statusLabel: 'AMAN',
                 kategori: 'aman',
+                warna: '#16a34a',
                 ringkasan: 'Stok logistik terpantau aman',
-                gradBg: 'linear-gradient(90deg, #86e39b 0%, #dff5d6 100%)',
-                teksWarna: '#0b2b22',
-                ringWarna: '#15803d',
                 lat: -8.1328,
                 lng: 113.0794
             }
@@ -463,18 +356,10 @@
                         width: 26px;
                         height: 26px;
                         border-radius: 9999px;
-                        background: ${posko.gradBg};
-                        color: ${posko.teksWarna};
-                        border: 2.5px solid ${posko.ringWarna};
-                        box-shadow: 0 4px 10px rgba(0,0,0,0.22);
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 9px;
-                        font-weight: 800;
-                    ">
-                        ●
-                    </div>
+                        background-color: ${posko.warna};
+                        border: 3px solid #ffffff;
+                        box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+                    "></div>
                 `
             });
         }
@@ -491,15 +376,15 @@
                 });
 
                 marker.bindPopup(`
-                    <div class="p-1 min-w-[180px]">
-                        <span style="background:${posko.gradBg};color:${posko.teksWarna};" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">
+                    <div class="p-1 min-w-[175px]">
+                        <span style="background-color:${posko.warna};" class="inline-block text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">
                             ${posko.statusLabel}
                         </span>
-                        <div class="font-bold text-sm text-[#0b2b22] mt-1.5">${posko.nama}</div>
-                        <div class="text-[11px] text-gray-500">${posko.kecamatan}</div>
-                        <div class="text-xs text-gray-700 mt-1">${posko.ringkasan}</div>
-                        <a href="/posko/${posko.slug}" class="inline-block mt-2.5 text-[11px] font-bold text-[#0b4a39] underline">
-                            Buka Detail Posko →
+                        <div class="font-bold text-sm text-[#1c1917] mt-1.5">${posko.nama}</div>
+                        <div class="text-[11px] text-stone-500">${posko.kecamatan}</div>
+                        <div class="text-xs text-stone-700 mt-1">${posko.ringkasan}</div>
+                        <a href="/posko/${posko.slug}" class="inline-block mt-2.5 text-[11px] font-bold text-[#c2410c] underline">
+                            Lihat Detail Posko →
                         </a>
                     </div>
                 `);
@@ -519,33 +404,15 @@
                 return;
             }
             selectedCategory = cat;
-            document.querySelectorAll('.legend-chip').forEach(el => el.classList.remove('ring-2', 'ring-emeraldDark', 'ring-offset-1'));
-            btn.classList.add('ring-2', 'ring-emeraldDark', 'ring-offset-1');
+            document.querySelectorAll('.legend-chip').forEach(el => el.classList.remove('ring-2', 'ring-inkDark', 'ring-offset-1'));
+            btn.classList.add('ring-2', 'ring-inkDark', 'ring-offset-1');
             renderMarkers(cat);
         }
 
         function resetTampilanPeta() {
             selectedCategory = null;
-            document.querySelectorAll('.legend-chip').forEach(el => el.classList.remove('ring-2', 'ring-emeraldDark', 'ring-offset-1'));
+            document.querySelectorAll('.legend-chip').forEach(el => el.classList.remove('ring-2', 'ring-inkDark', 'ring-offset-1'));
             renderMarkers(null);
-        }
-
-        function isiPromptAI(topik) {
-            document.getElementById('input-ai').value = topik;
-            tampilkanJawabanAI(topik);
-        }
-
-        function kirimPromptAI(e) {
-            e.preventDefault();
-            const val = document.getElementById('input-ai').value.trim();
-            if (!val) return;
-            tampilkanJawabanAI(val);
-        }
-
-        function tampilkanJawabanAI(topik) {
-            const box = document.getElementById('respon-ai');
-            box.classList.remove('hidden');
-            box.textContent = `Rekomendasi (${topik}): Prioritaskan pengiriman Air Bersih & Obat-obatan dari Posko Candipuro (Surplus) ke Posko Pronojiwo & Tempursari (Defisit), serta simpan pembaruan ke antrean lokal saat sinyal terputus.`;
         }
 
         renderMarkers(null);
